@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 — 2026-12-27
+
+Art direction first. Current models design better than the old workflow let them, so the skill now
+raises the ceiling and stops flattening the result.
+
+- **`SKILL.md` rewritten** (226 → 148 lines): idea → frames → materials → hardest frame first → look and
+  push. The model's own taste leads, references are optional tools, and only the floor is fixed.
+- **New `references/art-direction.md`**: finding an idea with consequences, composing frames (scale,
+  crop, depth), sequencing shots, and diagnosing a dull page.
+- **New `references/three-d.md` and `assets/three/`**: modelling products in code, studio lighting,
+  materials, camera, and staging one canvas between layers of HTML. 3D is now a first choice when
+  the subject is an object, not a last resort.
+- **Limits relaxed**: SVG is no longer the default medium; motion budgets, pin budgets and dials are
+  guidance for supporting motion, not caps on the concept; display type can go to poster scale.
+- **Visual loop** judges ambition before polish; the rubric gains Concept & composition;
+  anti-patterns UC-J25 to J27 (timid page, toy 3D, subject over sentence).
+- **`capture.mjs`** falls back to an installed Chrome or Edge when Playwright's browser isn't
+  downloaded, renders WebGL in software, and ignores the browser's own favicon request.
+- New example: `examples/fyr/`.
+
 ## 0.2.0 — 2026-09-30
 
 Storytelling and motion graphics become the centre of the skill.

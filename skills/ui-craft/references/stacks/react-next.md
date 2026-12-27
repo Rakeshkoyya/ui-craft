@@ -14,6 +14,10 @@ npm i motion                  # only if the site uses Motion for UI/layout anima
 npm i lenis                   # only for motion dial 8+ storytelling pages (motion.md §7)
 ```
 
+For a 3D subject (`references/three-d.md`): `npm i three` with the kit in `assets/three/`, or
+`npm i three @react-three/fiber @react-three/drei`. Load the scene with `next/dynamic` and `ssr: false`
+from a client component; keep all copy server-rendered.
+
 Tailwind is optional: take it if the user or project wants it; tokens stay CSS variables either
 way. Pick **one** scene engine (GSAP by default, Motion if the project is already on it).
 

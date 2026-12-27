@@ -31,13 +31,16 @@ export function probeArgs(extra = {}) {
 const scrollToY = (page, y) => page.evaluate((top) => window.scrollTo({ top, left: 0, behavior: 'instant' }), y);
 const metrics = (page) => page.evaluate(() => ({ height: document.documentElement.scrollHeight, vh: window.innerHeight, vw: window.innerWidth }));
 
+// Full Chrome asks for /favicon.ico on its own; a page that never links one has no defect to report.
+const isImplicitFavicon = (url) => /^https?:\/\/[^/]+\/favicon\.ico$/i.test(url || '');
+
 export function attachCollectors(page, sink) {
   page.on('console', (msg) => {
-    if (msg.type() === 'error') sink.consoleErrors.push(msg.text().slice(0, 500));
+    if (msg.type() === 'error' && !isImplicitFavicon(msg.location()?.url)) sink.consoleErrors.push(msg.text().slice(0, 500));
   });
   page.on('pageerror', (err) => sink.pageErrors.push(String(err && err.message ? err.message : err).slice(0, 500)));
   page.on('response', (res) => {
-    if (res.status() >= 400) sink.failedRequests.push({ url: res.url(), status: res.status() });
+    if (res.status() >= 400 && !isImplicitFavicon(res.url())) sink.failedRequests.push({ url: res.url(), status: res.status() });
   });
   page.on('requestfailed', (req) => {
     sink.failedRequests.push({ url: req.url(), status: req.failure()?.errorText || 'failed' });

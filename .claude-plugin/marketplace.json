@@ -11,8 +11,8 @@
     {
       "name": "ui-craft",
       "source": "./",
-      "description": "Build professional, distinctive website UI with smooth motion, a searchable catalog of real third-party components, and a screenshot-driven critique loop.",
-      "version": "0.2.0",
+      "description": "Art-directed websites: an original concept, striking composition, 3D and scroll scenes built from code, real components, and a screenshot-driven critique loop.",
+      "version": "0.3.0",
       "license": "MIT",
       "category": "design",
       "keywords": [

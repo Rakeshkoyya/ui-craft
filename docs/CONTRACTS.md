@@ -252,3 +252,18 @@ Motion language names (`weighty precise organic airy playful cinematic mechanica
 `languages.js`, `references/story.md` §7 and `references/storytelling-motion.md`. Scene verbs
 (`data-enter`) are listed in `references/storytelling-motion.md` §5 and implemented in `scene.js`;
 change both together.
+
+---
+
+## 5. 3D kit (`assets/three/`)
+
+- `stage.js`: `createStage`, `createStudio`, `crispLathe`, `toScreen`. THREE is passed in, never
+  imported. `createStage` returns `null` when WebGL is unavailable; `onFrame` returns true to keep
+  the loop awake, and `invalidate()` wakes it.
+- `timeline.js`: pure functions (`createTimeline`, `dampPose`, `isSettled`, `scenePosition`, `span`),
+  covered by `tests/node/three-kit.test.mjs`. No three.js, no DOM.
+- Used by `examples/fyr/` and described in `references/three-d.md`; change them together.
+- Rows in `data/motion/` point to these files as `../three/<file>`.
+
+`scripts/capture/launch.mjs`: tries Playwright's Chromium, then an installed Chrome, then Edge, always
+with software WebGL allowed. The implicit `/favicon.ico` request full Chrome makes is not a finding.

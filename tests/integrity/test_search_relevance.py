@@ -34,6 +34,8 @@ HITS = [
     ("scrollytelling sticky", "next", {"story-scroll", "story-react", "story-motion-react"}),
     ("before after scroll wipe", None, {"story-before-after"}),
     ("route journey map animation", None, {"story-path-journey"}),
+    ("3d product animation", None, {"stage-3d"}),
+    ("3d camera scroll animation", None, {"scroll-poses", "stage-3d"}),
 ]
 NATIVE = [
     ("dialog", "html", "native-html--dialog"),

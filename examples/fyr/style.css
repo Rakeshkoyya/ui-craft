@@ -1,0 +1,142 @@
+/* Stands in for the wide wordmark while its font loads, at the same size, so nothing jumps. */
+@font-face { font-family: "Wordmark Fallback"; src: local("Arial Black"), local("Arial-Black"); size-adjust: 169%; ascent-override: 48%; descent-override: 13%; line-gap-override: 0%; }
+:root {
+  --ink: #0c2233;
+  --foam: #f3f6f1;
+  --signal: #c9261c;
+  --signal-deep: #a51d15;
+  --lamp: #ffd48a;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  --display: "Anybody", "Arial Narrow", sans-serif;
+  --body: "Instrument Sans", "Segoe UI", sans-serif;
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* written by main.js */
+  --bar: var(--ink); --dusk: 0; --night: 0; --dawn: 0; --glow: 0; --beam-x: 50%; --beam: 0;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+main { overflow-x: clip; }
+body { background: #a9cbd6; color: var(--ink); font: 400 clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)/1.5 var(--body); }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.skip { position: fixed; inset: 0.5rem auto auto 0.5rem; z-index: 5; padding: 0.75rem 1rem; background: var(--foam); color: var(--ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* --- the world: four skies over one sea --- */
+.world, .sky, .sea { position: fixed; inset: 0; }
+.world { z-index: -1; }
+.sky--day { background: linear-gradient(#8dbccb, #d9e6df 72%); }
+.sky--dusk { background: linear-gradient(#23385f 5%, #6a4a78 45%, #b34e3f 74%); opacity: var(--dusk); }
+.sky--night { background: linear-gradient(#050d1c, #0d2747 74%); opacity: var(--night); }
+.sky--dawn { background: linear-gradient(#a7cbd8, #f6d9bd 55%, #f4a988 74%); opacity: var(--dawn); }
+.sea { top: 74%; background: linear-gradient(rgb(8 34 52 / 0.66), rgb(8 34 52 / 0.88)); }
+.lantern { position: fixed; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; pointer-events: none; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem var(--edge); color: var(--bar); transition: color 420ms; }
+/* Dusk gathers behind the links, so they hold over the white steel of the lens. */
+.bar::before { content: ""; position: absolute; inset: 0 0 -3.5rem; z-index: -1; background: linear-gradient(rgb(12 18 44 / 0.94) 50%, transparent); opacity: calc(var(--dusk) - var(--dawn)); pointer-events: none; }
+.bar__name { font: 900 1.5rem/1 var(--display); font-stretch: 150%; text-decoration: none; padding-block: 0.5rem; }
+.bar nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.bar nav a { padding-block: 0.5rem; font-weight: 500; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.button { display: inline-block; padding: 1rem 1.6rem; border: 0; background: var(--signal); color: #fff; font: 600 1.0625rem/1 var(--body); text-decoration: none; cursor: pointer; transition: background-color 160ms, transform 260ms var(--settle); }
+.button:hover { background: var(--signal-deep); }
+.button:active { transform: translateY(2px); }
+.scene { position: relative; min-block-size: 100svh; }
+
+/* --- afternoon --- */
+.hero { block-size: 100svh; }
+.hero__word { position: absolute; inset: 47% auto auto 50%; font: 900 min(41vw, 84svh)/0.7 "Anybody", "Wordmark Fallback", sans-serif; font-stretch: 150%; letter-spacing: -0.045em; color: var(--foam); transform: translate(-50%, -50%); white-space: nowrap; }
+.hero__copy, .hero__cta { position: absolute; z-index: 2; inset-block-end: clamp(1.5rem, 5svh, 3.5rem); color: var(--foam); }
+.hero__copy { inset-inline-start: var(--edge); max-inline-size: 25rem; }
+.hero__copy h1 { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem); margin-block-end: 0.75rem; }
+.hero__cta { inset-inline-end: var(--edge); }
+
+/* --- taken apart --- */
+.parts { block-size: 260svh; }
+.parts__stage { position: sticky; top: 0; block-size: 100svh; overflow: clip; }
+.parts h2 { position: absolute; inset: 20svh auto auto var(--edge); font-size: clamp(2.5rem, 7.4vw, 9rem); font-weight: 900; }
+.parts__labels { position: absolute; inset: 0; z-index: 2; padding: 0; list-style: none; }
+.parts__labels li { position: absolute; top: 0; left: 0; inline-size: 15rem; opacity: var(--shown, 0); transform: translate(var(--x, 0), var(--y, 0)) translateY(-50%); }
+.parts__labels li::before { content: ""; position: absolute; top: 50%; right: calc(100% + 0.75rem); inline-size: clamp(1rem, 5vw, 5rem); border-top: 2px solid; }
+.parts__labels [data-part="base"] { color: var(--foam); }
+.parts__labels strong { display: block; font: 800 1.5rem/1.1 var(--display); }
+.parts__labels span { font-size: 1rem; line-height: 1.35; }
+
+/* --- inside the glass --- */
+.lens { block-size: 150svh; color: var(--foam); }
+.lens__copy { position: sticky; top: 0; z-index: 2; display: grid; align-content: center; gap: 1.25rem; min-block-size: 100svh; inline-size: min(100% - 2 * var(--edge), 31rem); margin-inline-start: var(--edge); }
+.lens h2 { font-size: clamp(2.5rem, 4.6vw, 4.75rem); }
+
+/* --- the beam reads the sentence --- */
+.night { block-size: 260svh; }
+.night__stage { position: sticky; top: 0; display: grid; align-content: center; block-size: 100svh; overflow: clip; padding-inline: var(--edge); }
+.night__words { font-weight: 900; font-size: min(10.4vw, 21svh); line-height: 0.96; padding-block-end: 0.16em; font-stretch: 100%; color: #6d86a3; background: radial-gradient(ellipse 34vw 90svh at var(--beam-x) 50%, rgb(255 236 200 / var(--beam)) 25%, transparent) #6d86a3; background-clip: text; -webkit-text-fill-color: transparent; }
+.night__words span { display: block; }
+
+/* --- choose a rhythm --- */
+.signals { display: grid; align-items: center; padding: 7rem var(--edge); color: var(--foam); }
+.signals__panel { position: relative; z-index: 2; inline-size: min(100%, 45rem); margin-inline-start: auto; }
+.signals fieldset { border: 0; padding: 0; min-inline-size: 0; }
+.signals legend { padding: 0; }
+.signals h2 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); }
+.signals fieldset > p { max-inline-size: 32rem; margin-block: 1.25rem 2rem; }
+.signal { position: relative; display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 0.25rem 1.25rem; padding-block: 1rem; border-top: 1px solid rgb(243 246 241 / 0.35); cursor: pointer; }
+.signal input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.signal__code { font: 800 1.375rem/1 var(--display); }
+.signal__name { font-size: 1rem; }
+.signal__track { grid-column: 1 / -1; display: flex; block-size: 0.5rem; background: rgb(243 246 241 / 0.16); }
+.signal__track i { flex: var(--seconds) 0 0; }
+.signal__track i.on { background: var(--foam); }
+.signal:hover .signal__code { text-decoration: underline; text-underline-offset: 0.25em; }
+.signal:has(:checked) .signal__track { block-size: 1.25rem; }
+.signal:has(:checked) .on { background: var(--lamp); }
+.signal:has(:checked) .signal__code { color: var(--lamp); }
+.signal:has(:focus-visible) { outline: 3px solid var(--lamp); outline-offset: 6px; }
+
+/* --- morning --- */
+.dawn { display: grid; align-content: space-between; gap: 3rem; padding: clamp(6rem, 15svh, 9rem) var(--edge) clamp(1.5rem, 5svh, 3rem); }
+.dawn h2 { font-size: min(13.6vw, 28svh); font-weight: 900; font-stretch: 100%; line-height: 0.86; max-inline-size: 9ch; }
+.dawn__foot { position: relative; z-index: 2; display: grid; gap: 1.25rem; color: var(--foam); }
+.reserve { inline-size: min(100%, 30rem); }
+.reserve label { display: block; margin-block-end: 0.75rem; font-weight: 600; }
+.reserve__row { display: flex; }
+.reserve input { flex: 1; inline-size: 100%; min-inline-size: 0; padding: 0.9rem 1rem; border: 0; background: var(--foam); color: var(--ink); font: inherit; }
+.reserve [role="status"] { margin-block-start: 0.75rem; font-size: 1rem; }
+.dawn__legal { max-inline-size: 30rem; font-size: 0.9375rem; }
+
+@media (max-width: 47.99rem) {
+  .sea { top: 69%; }
+  .hero__word { inset-block-start: 36%; font-size: 52vw; }
+  .hero__copy { inset-block-end: 6.75rem; inset-inline-end: var(--edge); }
+  .hero__cta { inset-inline: var(--edge); text-align: center; }
+  .parts h2 { inset-block: 5.25rem auto; }
+  .parts__labels li { inline-size: 9.25rem; }
+  .parts__labels li::before { inline-size: 1rem; right: calc(100% + 0.4rem); }
+  .parts__labels strong { font-size: 1.125rem; }
+  .parts__labels span { display: block; font-size: 0.9375rem; line-height: 1.25; }
+  .lens__copy { align-content: end; inline-size: 100%; margin: 0; padding: 0 var(--edge) 2.5rem; gap: 0.9rem; background: linear-gradient(transparent 42%, rgb(48 24 44 / 0.94) 60%); }
+  .night__stage { align-content: end; padding-block-end: 3rem; }
+  .night__words { font-size: 16.6vw; line-height: 1; font-stretch: 92%; }
+  .signals { padding: 44svh 0 0; }
+  .signals__panel { padding: 2rem var(--edge) 3rem; background: linear-gradient(transparent, rgb(6 20 40 / 0.92) 5rem); }
+  .dawn { padding-block-start: 5.5rem; }
+  .dawn h2 { font-size: 21vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
+/* Until the 3D stage is live (no script, no WebGL), the labels are an ordinary list. */
+html:not(.live) .parts__labels { inset: auto var(--edge) 3rem auto; display: grid; gap: 1.25rem; color: var(--ink); }
+html:not(.live) .parts__labels li { position: static; color: inherit; opacity: 1; transform: none; }
+html:not(.live) .parts__labels li::before { content: none; }
+html:not(.live) .sea { opacity: 0; }
+html:not(.live) :is(.parts, .lens, .night) { block-size: auto; }
+html:not(.live) :is(.hero__copy, .dawn__foot, .lens, .signals) { color: var(--ink); }
+html:not(.live) :is(.lens__copy, .signals__panel) { background: none; }
+html:not(.live) .night__words { background: none; -webkit-text-fill-color: var(--ink); }
+html:not(.live) .signal__track i.on { background: var(--ink); }
+html:not(.live) .signal .signal__code { color: var(--ink); }

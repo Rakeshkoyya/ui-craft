@@ -1,200 +1,148 @@
 ---
 name: ui-craft
-description: Use when building, redesigning, polishing, or reviewing a website or web UI - landing pages, brand and marketing sites, portfolios, product sites, dashboards, components - on any stack (Next.js by default for new sites). Especially use when the site should tell a brand's or founder's story, needs a structure and look unique to that brand rather than a template, needs motion graphics or scroll storytelling (sticky scenes that build as you scroll, pinned chapters, page transitions, micro-interactions), should reuse third-party component libraries, or should be checked visually by taking screenshots and iterating until it looks right.
+description: Use when building, redesigning, polishing, or reviewing a website or web UI - landing pages, brand and marketing sites, portfolios, product sites, dashboards, components - on any stack (Next.js by default for new sites). Especially use when the site should look like a top design studio made it - an original concept, striking composition, 3D objects and scenes, scroll storytelling, motion graphics, page transitions - when it should tell a brand's or founder's story, when it must not look like a template or AI-generated, when it should reuse third-party component libraries, or when it should be checked visually by taking screenshots and iterating until it looks right.
 license: MIT
 metadata:
-  version: 0.2.0
+  version: 0.3.0
 ---
 
 # ui-craft
 
-Build web interfaces that tell the brand's story in motion, look like nobody else's, and are
-verified with your own eyes (screenshots), not assumed from source code.
+You are the art director, the 3D artist and the engineer on this site. Make something a design
+studio would put at the top of its portfolio: one idea nobody else would have had, staged with
+confidence, and finished by looking at it.
 
-`<skill>` below means the directory containing this file. Run scripts with that path, e.g.
-`python <skill>/scripts/search.py "pricing table" --stack react`.
+`<skill>` means the directory containing this file.
 
-## The standard
+## How to use this skill
 
-A ui-craft result has all of these:
+**Your own taste leads.** The references are tools for when you need them, not a checklist to
+satisfy. If a table, budget or recipe here would make the page more ordinary than what you had in
+mind, keep what you had in mind. Only the floor (below) is fixed.
 
-1. **A story.** The site tells this brand's story: its origin, what it refuses to be, what it
-   changes for people. One central metaphor drives layout, palette, type *and* motion, so they
-   feel like one decision, not four.
-2. **A structure of its own.** The sitemap and the order of sections come from the story and the
-   content the brand actually has, never from the default hero → features → testimonials → CTA
-   template. Two brands never get the same skeleton in different colours.
-3. **Motion that tells.** Each chapter's motion performs what the chapter says (a builder's site
-   builds; an importer's route draws). One motion language (the brand's physics) everywhere.
-   Only `transform`, `opacity`, `filter`, and `clip-path` are animated. Reduced motion is honored.
-4. **A system.** Every color, size, space, radius, shadow, duration and easing comes from tokens.
-5. **A floor that never breaks.** WCAG AA contrast, visible focus, keyboard reachable, real alt
-   text, no horizontal scroll at 390 px, tap targets ≥ 24 px, no layout shift, no content left
-   invisible if a script fails.
-6. **Evidence.** It was captured at mobile and desktop widths, looked at, critiqued, and fixed.
+Read `references/art-direction.md` for any new site or page. Open the others when you reach a
+problem they solve. Reading everything first produces careful, average pages.
 
-## Route first
+## What the user already decided comes first
 
-Decide which situation you're in — it changes everything after:
+Read `.ui-craft/design.md` if it exists, then the project's tokens, fonts, libraries and a
+representative page. A named stack, brand asset or reference wins over anything here. No stack
+named for a new site → Next.js (`references/stacks/react-next.md`); a single page or demo can be
+plain HTML.
 
 | Situation | Do |
 |---|---|
-| **Audit / review** ("what's wrong with…", "review this UI") | Follow `references/modes/audit.md`. Don't redesign unasked. |
-| **Redesign / polish an existing page** | Follow `references/modes/redesign.md`: capture before, keep what works, change on purpose. |
-| **New page in an existing site** | Read the app's UI and `.ui-craft/design.md` (story, structure, motion language) first. Extend them; don't fork them. |
-| **New site / project** | Full workflow below. No stack named → **Next.js** (App Router, TypeScript) with GSAP or Motion: `references/stacks/react-next.md` "New site scaffold". A named stack always wins. |
-| **App screens / dashboards** | Skip steps 2–3 (apps have jobs, not stories); keep the rest. |
-| **Small tweak** (one button, one color) | Skip to steps 7–9 at the scale of the change. Don't run the whole process. |
+| New site or landing page | The full path below |
+| New page in an existing site | Extend its concept and system. Don't fork them |
+| Redesign or polish | `references/modes/redesign.md`: capture before, keep what works |
+| Audit or review | `references/modes/audit.md`. Don't redesign unasked |
+| App screens, dashboards | Clarity leads. Skip the concept and showpiece; keep composition, type and the floor |
+| One component, small tweak | Make the change at its own scale, then look at it |
 
-## Workflow
+## The path for a new site
 
-Load references when you reach the step that needs them, not all up front. Read only the sections
-you need: most files open with a short summary. For a new brand site the usual set is
-`story.md`, `structure.md`, `direction.md`, `tokens.md`, `storytelling-motion.md`, `motion.md` and
-`visual-loop.md`, plus one stack file.
+### 1. Find the idea
 
-### 1. Read context before inventing anything
+Find what is true of this subject and nobody else, then ask what the page would *be* if that were
+literal. A lantern whose lamp is the page's only light source. A tailor's site cut from one
+unbroken pattern piece. Think of three concepts from different worlds, drop the first one that
+came to mind unless it still wins, and take the one you can describe in a sentence that makes
+someone want to see it. How: `references/art-direction.md` §1.
 
-- If `.ui-craft/design.md` exists, read it first. Its decisions are settled; follow them and don't
-  "fix" them in reviews. (Contract: `references/design-memory.md`.)
-- Otherwise scan the project: framework, styling approach (Tailwind? CSS modules?), existing
-  tokens/theme files, component libraries already in `package.json`, fonts in use, one or two
-  representative pages. Existing choices beat new ones.
+If the brief is thin on who the brand is, ask for what's missing in one message; every question
+offers "No story yet, generate one for me" (`references/story.md` §2–4). Never invent facts:
+founding years, clients, numbers and quotes are supplied or marked as placeholders.
 
-### 2. Story — the brand, the founder, the metaphor
+Tell the user the idea in two or three sentences, then keep building.
 
-Follow `references/story.md`. Count the story signals the brief already gives (origin, tension,
-transformation, proof, voice, audience). Rich brief → infer. Gaps → ask only for what's missing,
-in one message. Nothing to go on → a short interview. **Every question offers "No story yet —
-generate one for me"**, and a generated story never invents facts (placeholders instead). Output:
-the Story brief with a **central metaphor** and a **motion language** (`weighty`, `precise`,
-`organic`, `airy`, `playful`, `cinematic`, `mechanical`).
+### 2. Stage it
 
-### 3. Structure — sitemap, chapters, pacing
+Plan the page as a handful of **frames**, not a stack of sections. For each: what fills the
+screen, what is cropped, what sits in front of what, and what changes on the way to the next.
+Then decide:
 
-Follow `references/structure.md`. Derive the sitemap from visitor jobs plus story needs; pick a
-story arc and mutate it; choose each chapter from the section catalogue by what the brand
-actually has:
+- **The subject.** What does the visitor look at? If it is an object, a place or a mechanism, model
+  it in real 3D: you can build convincing products from code with lathes, bevels and good
+  lighting (`references/three-d.md`). If photographs, type, drawing or data suit the idea better,
+  use those at the same ambition.
+- **The through-line.** One thing that persists and transforms from top to bottom: the object, a
+  light, a line, a colour of sky.
+- **The page's own order.** It follows the idea. The hero → logos → three cards → testimonials → FAQ
+  → CTA order is never the starting point. Stuck? `references/structure.md` has arcs and a
+  searchable catalogue.
 
-```
-python <skill>/scripts/search.py "renovation before and after" --domain sections
-python <skill>/scripts/history.py show
-python <skill>/scripts/history.py check --arc journey --language organic --sections cold-open,map-journey,hands-at-work
-```
+### 3. Choose the materials
 
-Plan one showpiece, an intensity curve with quiet stretches, and at least four layout families.
-History is advice for variation, not a veto: a similar structure is fine when chosen on purpose.
+Colour from the subject's world, with enough saturation and contrast to be remembered. One display
+face with a voice, set at a size that commits, plus a quiet text face (`references/typography.md`).
+Put colour, type, space and easing in tokens (`references/tokens.md`), so that the page reads as
+one hand.
 
-### 4. Direction
+### 4. Build the hardest frame first
 
-Turn the story into one line and show it to the user together with the Story brief and the
-Structure plan, then continue:
+Build the signature frame before anything else, screenshot it, and push it until it would stop
+someone scrolling. If it isn't exciting on its own, change the idea now; sections won't save it.
+Then build the rest to that level. Tools:
 
-> **Reading this as:** a build-log site for a timber-frame builder, grounded and exact — a frame
-> that raises itself as the process scrolls, `weighty` motion. Dials: variance 6 · motion 7 · density 4.
+- 3D: `assets/three/stage.js` (renderer, studio lighting, hard-edged lathe, pinned labels) and
+  `assets/three/timeline.js` (scroll-to-pose). Worked example: `examples/fyr/` in the repo.
+- Scroll scenes in SVG, photo or video: `references/storytelling-motion.md` and
+  `assets/motion/story/`. Motion craft and snippets: `references/motion.md`.
+- Dialogs, comboboxes, date pickers, tables: use a real library, not a hand-rolled one.
+  `python <skill>/scripts/search.py "date picker" --stack vue` returns exact install and import
+  lines; no confident match means build it on an accessible pattern, never a guessed package.
+- Copy in the brand's voice, specific enough that a competitor couldn't use it
+  (`references/copy.md`).
 
-Dials, domain exploration and the AI-default looks → `references/direction.md`.
-
-### 5. Tokens first, then critique them
-
-Define color roles, type scale, spacing scale, radius, shadows, and motion tokens (durations +
-easings from the motion language's `cssTokens`) before writing components →
-`references/tokens.md`, `references/typography.md`. The palette comes from the metaphor's world
-(story.md §6), not a trending palette. Check contrast of every text/background pair:
-
-```
-python <skill>/scripts/contrast.py "#6b6b6b" "#fafaf7"
-python <skill>/scripts/contrast.py --css src/styles/tokens.css
-```
-
-Then critique the plan: would it look the same for a different brand? If yes, change the
-signature element, not everything. Starting points: `search.py "warm editorial" --domain palettes`
-/ `--domain fonts` with one to three mood words; treat results as raw material.
-
-### 6. Find components before hand-rolling
-
-For anything interactive or complex (dialog, menu, combobox, date picker, carousel, tabs,
-toast, command palette, data table, animated text/background), search the catalog:
+### 5. Look, and push
 
 ```
-python <skill>/scripts/search.py "date picker" --stack vue
-python <skill>/scripts/search.py "animated hero background" --stack react
+node <skill>/scripts/capture.mjs http://localhost:3000 --full-page --motion
+python <skill>/scripts/slop_lint.py src/
 ```
 
-Preference order: a library **already in the project** → a **native element** when it does the
-job (`<dialog>`, `popover`, `<details>`, `<input type="date">`) → an accessible primitives library
-for the stack → an animated-component library for showpiece moments → hand-roll. Don't add a
-library that needs a build step or Tailwind to a project that has neither. Use the returned
-`install` and `import` exactly. If a row says `verify`, open its `docs_url` before installing.
-If the search says **no confident match**, hand-roll using the accessible pattern — never invent
-a package name. Style third-party components with your tokens. More: `references/components.md`.
+Open the images; code can't tell you how a page looks. First ask the ambition questions, and only
+then the polish ones (`references/visual-loop.md`):
 
-### 7. Build — every chapter tells its part in motion
+1. Would someone screenshot this and send it to a friend? Which frame?
+2. Cover the logo: could it be another brand's site?
+3. Is any frame merely fine? Recompose it: bigger, closer, cropped, or gone.
+4. Does the subject hide words, or the text float with no relation to it?
+5. On the phone, was it staged for that shape, or shrunk?
 
-- **Storytelling motion** → `references/storytelling-motion.md`: name each chapter's verb, pick
-  the scene and the medium (code-drawn SVG by default; photography, image sequences, Lottie,
-  Rive or 3D when the brand has the assets), and build it with the scene engine in
-  `assets/motion/story/` (sticky scenes that assemble as you scroll, pinned chapters,
-  before/after, route journeys, text highlight, zoom-through). Search recipes:
-  `search.py "build assemble scene" --domain motion`.
-- Motion foundations, techniques, performance and accessibility → `references/motion.md`;
-  snippets in `assets/motion/`.
-- Layout, spacing, responsive rules → `references/layout.md`.
-- Accessibility floor → `references/accessibility.md`. Copy in the brand's voice →
-  `references/copy.md`.
-- Stack specifics → `references/stacks/` (`react-next.md`, `html-css.md`, `vue-nuxt.md`,
-  `svelte.md`, `tailwind.md`). Read only the one(s) you're using.
+Fix the biggest weakness, capture again, and stop when no frame is only fine and the floor
+holds. If you can't run a browser, say that the page was not checked visually.
 
-Write real content in the founder's voice, not lorem ipsum. Use real images or deliberate
-placeholders with fixed aspect ratios.
+### 6. Leave a trail
 
-### 8. Verify — look, critique, fix, repeat
+For a real project, record the idea, tokens and decisions in `.ui-craft/design.md`
+(`assets/design.template.md`), so that later pages stay in the same world. To avoid repeating
+yourself between brands, `python <skill>/scripts/history.py show` lists recent structures, and
+`python <skill>/scripts/history.py add` records one after the user accepts it.
 
-This step is what separates ui-craft from guessing. Follow `references/visual-loop.md`:
+## The floor
 
-1. Lint the code for mechanical problems:
-   `python <skill>/scripts/slop_lint.py src/` — fix every `high`.
-2. Run the page and capture it:
-   `node <skill>/scripts/capture.mjs http://localhost:3000 --full-page --motion`
-   (or use a browser/screenshot tool your environment provides).
-3. **Open and look at the screenshots.** In the scroll filmstrip, every step of every scene must
-   show as a distinct state. Read `report.md` (overflow, console errors, fonts, non-composited
-   animations, layout shift, stuck-invisible content).
-4. Score the page with the rubric in `references/visual-loop.md` (it includes story, structure
-   and motion-sync lines). Fix the three biggest problems, not twenty small ones.
-5. Re-capture and compare. Stop when every rubric line is ≥ 4 and the report is clean, or after
-   5 rounds — then tell the user what's still imperfect.
+These hold at any level of ambition, and never justify a duller idea:
 
-If you cannot run a browser, say plainly that visual verification was not done. Never claim
-something "looks good" from reading code.
+- Text passes WCAG AA against whatever is really behind it, at every scroll position.
+- Everything works by keyboard with visible focus. Meaning lives in HTML, not only in a canvas.
+- `prefers-reduced-motion` gets still frames that tell the same story.
+- No WebGL, no script, slow network: the content is still there and readable.
+- No sideways scroll at 390 px; nothing important hidden behind the subject.
+- Scrolling stays smooth: animate transforms, opacity, clip-path, filters, or the canvas, never
+  layout. Render loops sleep when nothing moves or the canvas is off screen.
+- No invented facts, no fake proof, no claims about looks you haven't seen.
 
-### 9. Remember
+## Tells of a generated page
 
-Write or update `.ui-craft/design.md` with the story brief, structure, direction, tokens, motion
-language, patterns and dated decisions (template: `assets/design.template.md`). Once the user has
-accepted the structure, record it for variation across projects:
-`python <skill>/scripts/history.py add --brand "<name>" --arc <arc> --sections <ids> …`.
+Indigo-to-purple gradients; cream with a serif and terracotta; near-black with one neon accent; a
+split hero with the picture in a rounded box; equal cards in threes; an uppercase label above every
+heading; numbered sections that aren't a sequence; glass panels and abstract blobs; everything
+fading up. When you see one, the idea ran out at that spot. Go back to the idea rather than
+swapping in another decoration. Full list: `references/anti-patterns.md`.
 
-## Anti-patterns to catch yourself on
+## Hand-off
 
-The full list with IDs, reasons and fixes is `references/anti-patterns.md`. The most common:
-
-- **The default skeleton:** hero → logo strip → three feature cards → how-it-works 1-2-3 →
-  testimonial carousel → pricing → FAQ → CTA banner, reskinned per brand.
-- **Decoration instead of story:** motion that could sit on any site (fade-up on everything,
-  floating blobs) while the brand's actual work is never shown.
-- **Channels out of sync:** a weighty construction scene next to springy playful buttons; a
-  palette unrelated to the metaphor.
-- The default AI look: indigo→purple gradients, glassy cards on a dark blur, emoji icons,
-  centered everything, Inter for all text.
-- `transition: all`; animating `width`/`top`; no `prefers-reduced-motion`; content hidden until a
-  script runs.
-- Invented facts in a generated story; placeholder copy ("Welcome to our website").
-- Claiming visual quality without having looked.
-
-## Output to the user
-
-When you finish, report briefly: the Story brief (and whether it was inferred, asked or
-generated, with any placeholders to fill), the structure (arc, chapters, history result), the
-direction line and motion language, what you built, which libraries you installed (and why), the
-last rubric scores with the screenshots' paths, and anything you could not verify.
+Tell the user the idea, what to look at first, any placeholders they must fill, what you installed,
+where the screenshots are, and what you could not verify. Keep it short; the page should do the
+talking.

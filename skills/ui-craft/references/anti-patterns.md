@@ -287,7 +287,9 @@ real proof or leave the section out; mark placeholders clearly and list them for
 ### UC-J09 · Stock 3D blobs and abstract orbs
 
 Glossy 3D shapes as the hero visual say nothing about the product. Fix: show the product, the
-subject, the people, or a diagram of how it works.
+subject, the people, or a diagram of how it works. This is about abstract shapes, not about 3D: a
+modelled, well-lit version of the real thing is one of the strongest visuals available
+([three-d.md](three-d.md)).
 
 ### UC-J10 · Div-built fake UI
 
@@ -370,6 +372,24 @@ language sets scene easing and UI tokens; the palette comes from the metaphor's 
 A generated story that states a founding year, awards, client names, numbers or quotes nobody
 supplied. Fix: generate the narrative, never the facts; use bracketed placeholders and list
 them in the hand-off ([story.md](story.md) §4).
+
+### UC-J25 · The timid page
+
+Correct, tidy and forgettable: a text column beside a picture in a rounded box, type that tops out
+at 76 px, nothing cropped, nothing overlapping, the same distance throughout. This is what following
+rules without an idea looks like. Fix: [art-direction.md](art-direction.md) §2; double the largest
+thing, crop the subject, put something in front of something.
+
+### UC-J26 · Toy 3D
+
+Raw primitives under a directional light: no bevels, no reflections, one plastic material, a wide lens.
+Fix: softbox environment, edges that catch light, two or three contrasting materials, a 20–30°
+field of view ([three-d.md](three-d.md) §1–4).
+
+### UC-J27 · Subject over sentence
+
+The 3D object or image crosses text people need to read, usually on phones or between two sections.
+Fix: separate camera stops for tall screens, and screenshots at in-between scroll positions.
 
 ### UC-J20 · Claiming quality without looking
 

@@ -19,6 +19,10 @@ Before writing an animation, name its job. If you can't, delete it.
 | **Hierarchy** | look here first | hero load sequence, one staggered group, a count-up on the key stat |
 | **Delight** | this was made with care | magnetic CTA, cursor glow, a marquee of logos |
 
+These jobs apply to **interface** motion. A directed scene (the subject travelling, opening,
+changing its light) has its own job: it *is* the content. Stage it at full scale with
+[art-direction.md](art-direction.md) §3; the small distances and short durations below don't apply to it.
+
 Delight is the most expensive category — it costs attention and performance and ages fastest.
 Spend it in one or two places per page, on things users see once (hero, primary CTA), never on
 things they use repeatedly (nav, form fields, table rows).
@@ -332,8 +336,9 @@ GSAP ScrollSmoother is the alternative when the page is already all-GSAP; same c
 
 ## 11. Motion budget by the motion dial
 
-The direction line sets a motion dial (1–10; see `references/direction.md`). It caps how much
-motion a page gets. Count per page, not per component.
+A guide to what usually fits each level of the motion dial (`references/direction.md`). It keeps
+*supporting* motion in proportion. It is not a limit on the idea: if the concept is a page-long
+scene, build that and keep everything else quieter.
 
 | Dial | Feel | Budget |
 |---|---|---|

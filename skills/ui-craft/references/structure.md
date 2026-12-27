@@ -5,6 +5,11 @@ skeleton itself: which pages exist, what each page's chapters are, in what order
 intensity. All of it comes from the Story brief ([story.md](story.md)) and the content the brand
 actually has.
 
+If [art-direction.md](art-direction.md) has already given you an idea and a shot list, the order of the
+page follows from them: use this file to check it and to plan the sitemap, not to replace it. The
+arcs and archetypes are for when you're stuck; assembling a page from catalogue rows gives a
+catalogue page.
+
 Output: a **Structure plan** (§8): sitemap, one chapter table per key page, a pacing curve,
 and a history check. Record it in `.ui-craft/design.md` ("Structure").
 
@@ -110,8 +115,9 @@ Rows give the layout, motion, the recipes it pairs with, and when to avoid it. T
    usually 30–60 % down the page, then **echoes** two or three times in small forms: a section
    divider drawn from the scene's line, an icon set in its shapes, a hover state that uses its
    motion.
-4. **Budget pins.** At most one pinned or sticky scene per ~2.5 viewport heights of page, and
-   each pinned scene no longer than ~3 viewport heights of scroll. More reads as scroll-jacking.
+4. **Keep scroll honest.** Every bit of scroll changes something the visitor can see. A pinned scene
+   where nothing happens for half a screen reads as scroll-jacking; one persistent subject moving
+   through the whole page doesn't.
 5. **Always an ask.** Every page ends in a way to act, in the brand's form (invitation, booking,
    next chapter), never a dead end.
 
@@ -199,6 +205,6 @@ Home
 - [ ] Every chapter's content exists or is honestly marked; no filler chapters.
 - [ ] Four or more layout families; no two neighbours share a family.
 - [ ] One showpiece at full scale plus two or three echoes.
-- [ ] Pins within budget; intensity curve has a clear peak and quiet stretches.
+- [ ] No stretch of scroll without a visible change; intensity curve has a clear peak and quiet stretches.
 - [ ] Interior pages have their own arcs.
 - [ ] `history.py check` run; result stated; `add` run after acceptance.

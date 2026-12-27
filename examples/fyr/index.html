@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23c9261c' d='M2 8 3 3h2l1 5zM2 2l2-2 2 2z'/%3E%3C/svg%3E">
+  <title>Fyr: a lighthouse you can carry</title>
+  <meta name="description" content="Fyr is a hand-sized lantern built like a lighthouse, with a real Fresnel lens and the light signals sailors read at night.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="world" aria-hidden="true">
+    <div class="sky sky--day"></div>
+    <div class="sky sky--dusk"></div>
+    <div class="sky sky--night"></div>
+    <div class="sky sky--dawn"></div>
+    <div class="sea"></div>
+  </div>
+
+  <header class="bar">
+    <a class="bar__name" href="#main" aria-label="Fyr, back to top">fyr</a>
+    <nav aria-label="Main">
+      <a href="#parts">Inside</a>
+      <a href="#signals">Signals</a>
+      <a class="bar__buy" href="#buy">Reserve</a>
+    </nav>
+  </header>
+
+  <canvas class="lantern" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="scene hero" data-scene>
+      <p class="hero__word" aria-hidden="true">fyr</p>
+      <div class="hero__copy">
+        <h1>A lighthouse you can carry.</h1>
+        <p>Twenty-four centimetres of steel and glass, with a true Fresnel lens turning inside.</p>
+      </div>
+      <a class="button hero__cta" href="#buy">Reserve a lantern</a>
+    </section>
+
+    <section class="scene parts" id="parts" data-scene>
+      <div class="parts__stage">
+        <h2>Five parts.<br>One screw.</h2>
+        <ul class="parts__labels">
+          <li data-part="roof"><strong>Roof</strong><span>Spun steel, vented at the ball</span></li>
+          <li data-part="cage"><strong>Gallery</strong><span>Eight bars, so a fall hits steel first</span></li>
+          <li data-part="lens"><strong>Lens</strong><span>Stacked glass prisms</span></li>
+          <li data-part="lamp"><strong>Lamp</strong><span>One warm filament</span></li>
+          <li data-part="base"><strong>Tower</strong><span>Battery and turning motor</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scene lens" data-scene>
+      <div class="lens__copy">
+        <h2>A bare bulb wastes most of itself.</h2>
+        <p>Light leaves a filament in every direction. Each ring in the lens is a prism cut at its own angle, bending the strays back to the horizon until one small lamp reads as a beam.</p>
+        <p>Augustin Fresnel worked it out for the French coast in the 1820s. We made it fit in a hand.</p>
+      </div>
+    </section>
+
+    <section class="scene night" data-scene>
+      <div class="night__stage">
+        <h2 class="night__words"><span>Dark is</span> <span>only where</span> <span>it isn’t</span> <span>pointing.</span></h2>
+      </div>
+    </section>
+
+    <section class="scene signals" id="signals" data-scene>
+      <form class="signals__panel">
+        <fieldset>
+          <legend><h2>Every light has a handwriting.</h2></legend>
+          <p>Sailors tell one lighthouse from the next by its rhythm, printed on the chart in shorthand. Pick yours.</p>
+          <div class="signals__list"></div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="scene dawn" id="buy" data-scene>
+      <h2>Leave a light on.</h2>
+      <div class="dawn__foot">
+        <form class="reserve" novalidate>
+          <label for="email">Email me when the first batch is ready</label>
+          <div class="reserve__row">
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="reserve-note">
+            <button class="button" type="submit">Reserve</button>
+          </div>
+          <p id="reserve-note" role="status">No payment now. One email, when it ships.</p>
+        </form>
+        <p class="dawn__legal">Fyr is a fictional product, made to demonstrate the ui-craft skill.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

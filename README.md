@@ -2,10 +2,10 @@
 
 # ui-craft
 
-**An agent skill for building websites that tell each brand's story in motion, with a structure and look no other brand gets, checked with real screenshots.**
+**An agent skill that makes your coding agent work like an art director: one original idea per site, composed frames, 3D and motion built from code, checked with real screenshots.**
 
 [![CI](https://github.com/rakeshkoyya/ui-craft/actions/workflows/ci.yml/badge.svg)](https://github.com/rakeshkoyya/ui-craft/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-8A2BE2)](https://agentskills.io)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#claude-code-plugin-recommended)
@@ -15,9 +15,9 @@ Works with **Claude Code**, **Codex**, **Cursor**, and any agent that supports t
 Stack-agnostic (plain HTML/CSS, React/Next, Vue/Nuxt, Svelte, Angular, Astro, Tailwind), with
 Next.js as the default for new sites.
 
-[Quick start](#quick-start) · [Install](#install) · [Updating](#updating) · [Using it](#using-it) · [Example](#example) · [Contributing](#contributing)
+[Quick start](#quick-start) · [Install](#install) · [Updating](#updating) · [Using it](#using-it) · [Examples](#examples) · [Contributing](#contributing)
 
-![Kiln & Cloud, a site built by an agent using only ui-craft](examples/kiln-and-cloud/screenshots/desktop.png)
+![Fyr, a portable lighthouse: the 3D lantern is modelled in code and lights the page](examples/fyr/screenshots/desktop-hero.png)
 
 </div>
 
@@ -44,7 +44,9 @@ identical cards with emoji icons, Inter for everything, and a fade-up on every e
 |---|---|---|
 | **Story** | Generic copy that fits any company | A Story brief (inferred, asked, or generated) with one central metaphor that drives layout, palette, type and motion together |
 | **Structure** | The same hero → features → testimonials → CTA skeleton, reskinned | Sitemap and chapters designed from the story: 14 story arcs, **55 section archetypes**, a pacing curve, and a local history so new sites vary from recent ones |
-| **Direction** | Generic template look | A one-line direction and dials inferred from the brief, plus tokens that are critiqued before any code |
+| **Idea** | Generic template look | One concept that is literally true of the subject and decides the layout, colour and motion |
+| **Composition** | Text beside a picture in a rounded box | Frames planned like a shot list: extreme scale, cropping, depth, a subject that travels through the page |
+| **3D** | None, or floating blobs | Real objects modelled in code under studio lighting, with fallbacks for no WebGL and reduced motion |
 | **Components** | Hand-rolled, often inaccessible, or invented package names | Search a verified catalog of **~430 real components** from **67 libraries** (native HTML elements included), with exact install and import lines |
 | **Motion** | `transition: all 0.3s`, fade-up everywhere | Each chapter's motion performs what it says: a scroll-story scene engine (sticky scenes that build as you scroll, pinned chapters, before/after, route journeys), seven motion languages, 30+ recipes, reduced motion honored |
 | **Quality** | "Looks good!" (never looked) | Screenshots at mobile and desktop, timed motion frames, a scored rubric, fix-and-recapture loop |
@@ -55,11 +57,12 @@ identical cards with emoji icons, Inter for everything, and a fade-up on every e
 ```
 skills/ui-craft/
 ├── SKILL.md              # the workflow the agent follows (lean; loads the rest on demand)
-├── references/           # story, structure, storytelling motion, direction, tokens, typography,
+├── references/           # art direction, 3D, story, structure, storytelling motion, direction, tokens, typography,
 │                         # layout, motion, accessibility, copy, anti-patterns, components,
 │                         # visual loop, audit/redesign modes, stacks/*
 ├── data/                 # searchable CSV catalog: components, libraries, motion, palettes, fonts,
 │                         # section archetypes
+├── assets/three/         # 3D stage, studio lighting, scroll-to-pose timeline
 ├── assets/motion/        # motion snippets (scroll reveal, view transitions, GSAP, Lenis, …)
 │   └── story/            # scroll-story scene engine + React/Next wrappers
 └── scripts/
@@ -99,7 +102,7 @@ This captures screenshots at 390 / 768 / 1440 px, timed frames after load (0 to 
 scroll filmstrip. It writes a report covering horizontal overflow, console errors, failed requests,
 missing alt text, small tap targets, the fonts that actually rendered, layout shift, and every
 running animation (flagging ones that animate layout properties). The agent looks at the images,
-scores them against a 10-dimension rubric, fixes the three biggest problems, and captures again.
+judges ambition first and polish second, fixes the three biggest problems, and captures again.
 
 ## Install
 
@@ -135,7 +138,8 @@ cp -r ui-craft/skills/ui-craft ~/.claude/skills/     # or another path from the 
 - **Python 3.9+** for `search.py`, `contrast.py`, `slop_lint.py`. They use only the standard
   library, so there's nothing to install.
 - **Node 18+ and Playwright** for screenshots: `npm i -D playwright && npx playwright install chromium`
-  in the project being built. If your agent already has a browser tool (Playwright MCP, Chrome
+  in the project being built. If that browser download fails, an installed Chrome or Edge is used.
+  If your agent already has a browser tool (Playwright MCP, Chrome
   DevTools MCP), the skill can use that instead.
 
 ## Updating
@@ -159,13 +163,22 @@ requests:
 
 > Add a smooth page transition between the blog index and posts.
 
-The agent states its direction, sets tokens, searches for components, builds, lints, captures,
-critiques, fixes, and reports back with scores and screenshot paths.
+The agent tells you its idea, builds the hardest frame first, then the rest, and keeps capturing and
+recomposing until no frame is merely fine.
 
-## Example
+## Examples
 
-[`examples/kiln-and-cloud/`](examples/kiln-and-cloud/) is a site an agent built using only this skill
-and a short brief. It includes the design memory file and the agent's own feedback on the skill.
+[`examples/fyr/`](examples/fyr/) is a fictional portable lighthouse. Scroll is the clock: the page goes
+from afternoon to dawn, and at night the lantern lights the words. The 3D model, the lens and the
+light are all code; there are no image or model files. Serve the repo root and open
+`/examples/fyr/` (`npx serve .`).
+
+| Night | Inside the lens |
+|---|---|
+| ![The beam lights the sentence](examples/fyr/screenshots/desktop-night.png) | ![Macro view of the glass rings](examples/fyr/screenshots/desktop-lens.png) |
+
+[`examples/kiln-and-cloud/`](examples/kiln-and-cloud/) is a quieter site an agent built with
+version 0.1 of this skill. It includes the design memory file and the agent's own feedback on the skill.
 
 | Desktop | Mobile |
 |---|---|

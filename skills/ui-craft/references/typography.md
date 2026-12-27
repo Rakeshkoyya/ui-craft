@@ -89,6 +89,23 @@ Hierarchy has three levers: size, weight and color. Weight and color do more tha
 expect; a muted 14 px caption next to 16 px body is already a clear level. Don't solve every
 hierarchy problem by making the heading bigger.
 
+### Display type at poster scale
+
+The scale above is for text. The largest type on a brand site is composition, so size it against the
+**screen**: 10–14vw for a phrase that fills the width, 30–50vw for a wordmark that bleeds off it. Cap it
+by height too, so short windows don't cut it: `font-size: min(13vw, 28svh)`. Then:
+
+- line-height 0.82–0.95, tracking −0.02 to −0.05em, and check that descenders don't get clipped;
+- keep it to a few words, broken by hand at each layout;
+- use a variable font's width and weight axes to make a line fit, never `transform: scaleX`;
+- give it its own metric-matched fallback (`@font-face` with `local()`, `size-adjust`,
+  `ascent-override`): at this size, a font swap alone can push layout shift past 0.1;
+- if it's a poster word that repeats the `h1`, mark it `aria-hidden`.
+
+Pure `vw` is fine here, since the size is already far beyond what zooming is for. The jump from
+display to text should be obvious (8:1 or more). A 76px headline over 18px text is the
+template look.
+
 ## 4. Line height, measure, tracking
 
 **Measure** (line length): 60–75 characters for body text, about 45–60 on mobile. Set it with

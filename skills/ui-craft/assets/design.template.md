@@ -40,6 +40,8 @@ Story arc:        <arc>, mutated: <what changed>
 
 ## Direction
 
+- **The idea:** <"the page is …", in one sentence, and what follows from it>
+- **Shot list:** <frame → what fills it, what changes on the way to the next>
 - **Reading this as:** <page kind> for <audience>, <tone in 3–5 words> — <signature element>, <motion character>.
 - **Audience and job:** <who, and the one action the site exists for>
 - **Signature element:** <the one thing only this product has, and where it appears>

@@ -4,6 +4,10 @@ How to turn a brief into a point of view before any code exists. Output of this 
 "Reading this as:" line, three dial values, a short domain exploration, and a named signature
 element. Everything later (tokens, type, layout, motion) is checked against it.
 
+**Start with [art-direction.md](art-direction.md)**, which finds the idea and stages it. This file is a
+helper for reading a brief and naming a register; the dials describe a design you already have in
+mind, and never cap it.
+
 For brand sites, run [story.md](story.md) and [structure.md](structure.md) first: most signals
 below then come from the Story brief, the signature element is the central metaphor in motion,
 and the motion dial is read together with the motion language. For app screens, start here.
@@ -92,10 +96,12 @@ reflex. Above 7, check that reading order and focus order still make sense.
 | 3–4 | Plus: overlay and menu enter/exit, small content reveals, tab/accordion transitions. 150–300 ms |
 | 5–6 | Plus: one orchestrated load sequence, scroll reveals on key sections (not every block), route transitions |
 | 7–8 | Plus: scroll-linked progress, shared-element/page transitions, pinned storytelling sections, animated type |
-| 9–10 | Cinematic: scroll-driven scenes, WebGL or canvas moments. Needs a performance budget and a strong reason |
+| 9–10 | Cinematic: the whole page is one directed scene, usually with a 3D subject that travels through it ([three-d.md](three-d.md)) |
+
+A 3D object can also sit in a calm page: it is a medium, not a motion level.
 
 Infer: calm, trust, utility, dense data → 2–4. Product marketing → 4–6. Launch pages,
-portfolios, entertainment → 6–8. If motion is set above 4, the page must actually move in the
+portfolios, products, entertainment → 7–10. If motion is set above 4, the page must actually move in the
 captured frames; otherwise lower the dial to match reality. Every level honors
 `prefers-reduced-motion`. Details and recipes: [motion.md](motion.md).
 

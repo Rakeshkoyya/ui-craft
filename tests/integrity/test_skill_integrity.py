@@ -95,6 +95,15 @@ def test_every_referenced_path_exists():
     assert not missing, f"SKILL.md links to missing files: {missing}"
 
 
+def test_reference_links_resolve():
+    broken = []
+    for path in [SKILL / "SKILL.md", *(SKILL / "references").rglob("*.md")]:
+        text = path.read_text(encoding="utf-8")
+        links = re.findall(r"\]\((?!https?:|#)([^)#\s]+\.md)(?:#[^)]*)?\)", text)
+        broken += [f"{path.name} -> {link}" for link in links if not (path.parent / link).exists()]
+    assert not broken, f"broken links: {broken}"
+
+
 # --- data contracts --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("domain", sorted(SCHEMAS))

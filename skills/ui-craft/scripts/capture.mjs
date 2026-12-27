@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { installClsObserver, probeAnimations, probeFonts, probeLayout } from './capture/probes.mjs';
 import { allImages, findingsFor, writeReports } from './capture/report.mjs';
+import { launchBrowser } from './capture/launch.mjs';
 import { startStaticServer } from './capture/serve.mjs';
 import {
   CaptureError, MAX_LIST, MOTION_FRAMES_MS, attachCollectors, captureFilmstrip, captureFullPage,
@@ -267,7 +268,9 @@ async function run(opts) {
   mkdirSync(dir, { recursive: true });
   let browser;
   try {
-    browser = await pw.chromium.launch();
+    let channel;
+    ({ browser, channel } = await launchBrowser(pw.chromium));
+    if (channel) console.error(`Playwright's Chromium is not installed; using the installed ${channel} instead.`);
   } catch (err) {
     console.error(`Could not launch Chromium: ${String(err.message || err).split('\n')[0]}\nRun: npx playwright install chromium`);
     return 2;

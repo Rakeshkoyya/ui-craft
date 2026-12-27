@@ -144,7 +144,22 @@ You cannot watch video, but frames tell you most of what matters.
 on-brand?) and `after-click.png` (does the menu or dialog look designed, not default?). Hover is
 still not captured; check it with an interactive browser tool, or say it was not verified.
 
-## 6. Score with the rubric
+## 6. Judge ambition first, then score
+
+**First pass: is it worth polishing?** Do this on round 1, before any small fix. Shrink the desktop
+frames to thumbnails side by side and answer in writing:
+
+- Which frame would someone send to a friend? If none, the idea or the staging is weak: go back to
+  [art-direction.md](art-direction.md) §5. Don't start polishing.
+- Which frame is the most ordinary? Recompose it or cut it.
+- Do neighbouring frames differ in distance, side or ground?
+- Does the subject look photographed, or like a toy? ([three-d.md](three-d.md) §2–3)
+- Look at positions *between* sections too: does the subject cross any words?
+
+When a fix for a small problem would make the page tamer (shrinking the type, boxing the visual,
+adding margins all round), find another fix.
+
+**Second pass: score.**
 
 Score each dimension 1–5 from what you saw. Use the descriptors; do not average feelings. A 4
 must match its descriptor exactly; if you cannot name the one flaw, it is not a 4 yet.
@@ -153,6 +168,7 @@ must match its descriptor exactly; if you cannot name the one flaw, it is not a 
 |---|---|---|---|---|
 | Hierarchy | Several elements compete; unclear where to look first | Clear primary element, but secondary levels blur together | Clear 1st/2nd/3rd levels; one section below the fold has a competing focal point | Squint test reads instantly: one focal point, then a clear 2nd and 3rd level |
 | Typography | Default or mismatched fonts, fallback visible, cramped or huge line lengths | Deliberate pairing and scale, a few awkward wraps or weights | Pairing and scale hold everywhere; one heading wraps awkwardly at one viewport | Type carries the personality; consistent scale, comfortable measure, no orphans in headings |
+| Concept & composition | Stacked sections; visuals in boxes beside text; everything mid-sized | One strong frame, the rest conventional | Every frame composed; one is merely fine | A single idea drives the page; frames crop, overlap and change scale; thumbnails are striking |
 | Color & contrast | Muddy or clashing palette; text fails contrast somewhere | Coherent palette, contrast passes, accent used a bit too freely | Restrained palette, all pairs pass; accent overused in one place or dark mode has one flat area | Restrained palette with a purposeful accent; every text pair passes AA; dark mode (if any) designed, not inverted |
 | Spacing & rhythm | Random gaps; related items not grouped | Mostly on a scale; a couple of sections feel tight or loose | On the scale everywhere; exactly one section feels tight or loose | Consistent spacing scale; grouping obvious; generous where it matters |
 | Layout & responsiveness | Overflow, overlaps, or broken mobile layout | Works at all viewports but mobile feels like a squeezed desktop | Each viewport designed; one component (table, nav, card row) is just squeezed | Each breakpoint feels designed for its size; no overflow; content reorders sensibly |
@@ -171,7 +187,8 @@ not count.
 
 ## 7. Fix the three biggest problems, then recapture
 
-- Rank what you found by impact on a first-time visitor, not by ease. Fix the **three** biggest
+- Rank what you found by impact on a first-time visitor, not by ease. A dull frame outranks an
+  uneven margin. Fix the **three** biggest
   issues this round. Fixing twenty small ones at once hides regressions and stalls the loop.
 - Report findings (overflow, console errors, hidden content, missing alt, no visible focus,
   non-composited animation, failed requests) count as issues; a console error, hidden content

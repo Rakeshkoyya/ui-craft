@@ -66,19 +66,21 @@ Search both catalogues with brief words: `search.py "build assemble" --domain mo
 
 ## 3. Choosing the medium, per brand
 
-The same scene can be drawn in different media. Choose by what the brand **has** and what the
-motion language **needs**, not by what's most impressive.
+The same scene can be drawn in different media. Choose the one that shows the
+subject best. An object, mechanism or space wants 3D; a route, process or chart wants SVG; people
+and places want photographs. You can model a convincing object in code, so not having a GLB is no
+reason to settle for a flat drawing of one ([three-d.md](three-d.md)).
 
 | Medium | Pick when | Cost | Drive it with |
 |---|---|---|---|
-| **Code-drawn SVG** (default) | diagrams, buildings, maps, charts, products drawn simply; no designer assets; colours must follow tokens | light; you draw it | `scene.js` verbs on `[data-step]` parts |
+| **3D from code (three.js / R3F)** | the subject is an object, a mechanism, a material or a space; you want to go from whole to macro, take it apart, or change its light | ~150–200 KB gzipped plus your scene; modelling time | `assets/three/stage.js` + `timeline.js` |
+| **Code-drawn SVG** | diagrams, elevations, maps, charts, illustration-led brands; colours must follow tokens | light; you draw it | `scene.js` verbs on `[data-step]` parts |
 | **CSS / DOM** | type-led scenes, cards, panels, UI | lightest | `chapters.js`, `text-highlight.js`, CSS scroll timelines |
 | **Photography + clip/zoom** | the brand has strong real photos (places, people, work) | light–medium | `before-after.js`, `zoom-through.js`, `image-reveal-clip` |
 | **Canvas image sequence** | photoreal product rotation, unboxing, a render flythrough | 60–150 frames, 1.5–4 MB WebP, lazy | `image-sequence.js` |
 | **Scrubbed video** | a real timelapse (a build, a harvest) | encode every frame as a keyframe (`-g 1`) or it stutters | `adapters.js` `videoScrub` |
 | **Lottie (dotLottie)** | a designer delivers vector animation; illustration-led brands | 20–200 KB; colours baked into the file | `adapters.js` `lottieScrub` |
 | **Rive** | interactive characters or state-machine illustrations | runtime ~ 150 KB | `adapters.js` `riveNumberInput` |
-| **three.js / React Three Fiber** | a 3D world or product the brand genuinely needs; motion 9–10 | heavy; lazy-load; needs a model | `onProgress` callback into your render loop |
 
 Rules: never ship stock Lottie clip-art that ignores the palette; if an asset can't be themed with
 the brand tokens, redraw it as SVG. Mixing media is fine (SVG diagram in one chapter, photography
@@ -207,7 +209,7 @@ rather than adding GSAP. Never ship both engines for the same job ([motion.md](m
 | Video scrub | ≤ 10 s, all-intra encode, ≤ 6 MB, poster first |
 | Lottie / Rive | load when the chapter approaches (`import()` on IntersectionObserver) |
 | three.js | lazy-load the chapter; cap DPR at 2 (1.5 on mobile); pause when off-screen |
-| Whole page | at most 2 pinned scenes; GSAP loaded after first paint on content-first pages |
+| Whole page | smooth on a mid-range phone; GSAP loaded after first paint on content-first pages |
 
 Worked example of every scene, one fictional brand each (construction, tea importer, climate
 nonprofit, renovation studio, hardware, film festival): `examples/story-scenes/` in the repo.
